@@ -23,9 +23,9 @@ else{const w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascri
 const all=C.map((_,i)=>i),R=qs.map((p,i)=>{const s=ev.map(e=>dot(e,eq[i])),g=ev.map(e=>dot(e,eg[i])),m=s.map((x,j)=>(x+g[j])/2);return{s,g,m}});
 const rep=(n,f)=>{for(const s of S)log.push([v,s,n,met(qs.map((p,i)=>p.s===s?f(p,i):0).filter(x=>x))].join(' | '))};
 for(const k of 'sgm')rep('emb '+k,(p,i)=>rank(C,all,R[i][k],p.articulos));
-if(RR){const ca=R.map(r=>{const u=new Set();for(const k of 'sgm')all.slice().sort((a,b)=>r[k][b]-r[k][a]).slice(0,N).forEach(x=>u.add(x));return[...u]});
-const ms=[],loc=[];qs.forEach((p,i)=>ca[i].forEach((k,j)=>{for(const w of[0,1]){ms.push({k:'rr',q:[w?glo(p.pregunta):p.pregunta],t:[txt[k]]});loc.push([i,j,w])}}));const sc=await todos(ms,v+' rr');
+if(RR){const ca=R.map(r=>{const u=new Set();for(const k of(BGE?'sg':'sgm'))all.slice().sort((a,b)=>r[k][b]-r[k][a]).slice(0,N).forEach(x=>u.add(x));return[...u]});
+const ms=[],loc=[];qs.forEach((p,i)=>ca[i].forEach((k,j)=>{for(const w of(BGE?[0]:[0,1])){ms.push({k:'rr',q:[w?glo(p.pregunta):p.pregunta],t:[txt[k]]});loc.push([i,j,w])}}));const sc=await todos(ms,v+' rr');
 const Z=qs.map((_,i)=>[ca[i].map(()=>0),ca[i].map(()=>0)]);sc.forEach((r,x)=>{const[i,j,w]=loc[x];Z[i][w][j]=r[0]});
-for(const k of 'sg')for(const n of[12,20])for(const w of['q','g','p'])for(const a of[0])rep('rr '+k+' N'+n+' '+w+' a'+a,(p,i)=>{const o=ca[i].map((_,j)=>j).sort((x,y)=>R[i][k][ca[i][y]]-R[i][k][ca[i][x]]).slice(0,n);return rank(C,o.map(j=>ca[i][j]),o.map(j=>(w==='q'?Z[i][0][j]:w==='g'?Z[i][1][j]:(Z[i][0][j]+Z[i][1][j])/2)+a*R[i][k][ca[i][j]]),p.articulos)});}
+for(const k of 'sg')for(const n of(BGE?[5,10]:[12,20]))for(const w of(BGE?['q']:['q','g','p']))for(const a of[0])rep('rr '+k+' N'+n+' '+w+' a'+a,(p,i)=>{const o=ca[i].map((_,j)=>j).sort((x,y)=>R[i][k][ca[i][y]]-R[i][k][ca[i][x]]).slice(0,n);return rank(C,o.map(j=>ca[i][j]),o.map(j=>(w==='q'?Z[i][0][j]:w==='g'?Z[i][1][j]:(Z[i][0][j]+Z[i][1][j])/2)+a*R[i][k][ca[i][j]]),p.articulos)});}
 log.push('t '+Math.round((Date.now()-T0)/1000)+'s')}st='FIN'}catch(e){st='ERR '+(e.stack||e)}pinta();
 </script>
