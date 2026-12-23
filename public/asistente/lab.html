@@ -4,12 +4,12 @@ const log=[];let st='';const pinta=()=>{o.textContent=st+'\n'+log.join('\n')};se
 const code=`
 import{env,pipeline,AutoTokenizer,AutoModelForSequenceClassification}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';env.allowLocalModels=false;
 let ex,tk,rr;onmessage=async({data:d})=>{try{let r;
-if(d.k==='emb'){ex??=await pipeline('feature-extraction',d.m||'Xenova/multilingual-e5-small',{dtype:d.dt||'q8',device:'wasm'});const e=await ex(d.t,{pooling:'mean',normalize:true});r=Float32Array.from(e.data);}
-if(d.k==='rr'){const R='cross-encoder/mmarco-mMiniLMv2-L12-H384-v1';tk??=await AutoTokenizer.from_pretrained(R);rr??=await AutoModelForSequenceClassification.from_pretrained(R,{dtype:'fp32',device:'wasm',model_file_name:'model_quint8_avx2'});const x=tk(d.q,{text_pair:d.t,padding:true,truncation:true,max_length:512});r=Float32Array.from((await rr(x)).logits.data);}
+if(d.k==='emb'){ex??=await pipeline('feature-extraction',d.m||'Xenova/multilingual-e5-small',{dtype:d.dt||'q8',device:'wasm'});const e=await ex(d.t,{pooling:d.p||'mean',normalize:true});r=Float32Array.from(e.data);}
+if(d.k==='emb'&&d.B){}if(d.k==='rr'){const R=d.B?'onnx-community/bge-reranker-v2-m3-ONNX':'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1';tk??=await AutoTokenizer.from_pretrained(R);rr??=await AutoModelForSequenceClassification.from_pretrained(R,d.B?{dtype:'q8',device:'wasm'}:{dtype:'fp32',device:'wasm',model_file_name:'model_quint8_avx2'});const x=tk(d.q,{text_pair:d.t,padding:true,truncation:true,max_length:512});r=Float32Array.from((await rr(x)).logits.data);}
 postMessage({id:d.id,r});}catch(e){postMessage({id:d.id,e:String(e)})}};`;
-const NW=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)));const ws=[...Array(NW)].map(()=>new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}));
+const BGE=P.get('m')==='bge',NW=BGE?1:Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)));const ws=[...Array(NW)].map(()=>new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'}));
 const pend={};let id=0;ws.forEach(w=>w.onmessage=({data:d})=>{const p=pend[d.id];delete pend[d.id];d.e?p[1](d.e):p[0](d.r)});
-const pide=(w,m)=>new Promise((a,b)=>{pend[++id]=[a,b];ws[w].postMessage({...m,id})});
+const pide=(w,m)=>new Promise((a,b)=>{if(BGE){m={...m,B:1};if(m.k==='emb'){m.m='Xenova/bge-m3';m.p='cls';m.t=m.t.replace(/^(query|passage): /,'')}};pend[++id]=[a,b];ws[w].postMessage({...m,id})});
 const todos=async(ms,et)=>{const out=Array(ms.length);let k=0,h=0;await Promise.all(ws.map(async(_,w)=>{while(k<ms.length){const i=k++;out[i]=await pide(w,ms[i]);h++;st=et+' '+h+'/'+ms.length;}}));return out;};
 const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
 const rank=(C,ids,sc,ok)=>{const b=new Map();ids.forEach((k,i)=>{const a=C[k].a;if(!b.has(a)||sc[i]>b.get(a))b.set(a,sc[i])});const l=[...b].sort((x,y)=>y[1]-x[1]).map(x=>x[0]);const p=l.findIndex(a=>ok.includes(a));return p<0?999:p+1};
@@ -17,7 +17,8 @@ const met=(r)=>{const h=k=>r.filter(x=>x<=k).length;return 'n'+r.length+' R1 '+h
 const D=await(await fetch('lab.json?'+Date.now())).json();const G=D.glos.map(([p,t])=>[new RegExp(p,'i'),t]);const glo=q=>{const t=G.filter(([p])=>p.test(q)).map(x=>x[1]).join(', ');return t?q+' ('+t+')':q};
 const T0=Date.now();log.push('hilos '+NW);
 try{const qs=S.flatMap(s=>D[s].map(p=>({...p,s})));const eq=await todos(qs.map(p=>({k:'emb',t:'query: '+p.pregunta})),'preg'),eg=await todos(qs.map(p=>({k:'emb',t:'query: '+glo(p.pregunta)})),'preg+g');
-for(const v of V){const C=D[v.slice(0,2)],conS=v.endsWith('s'),txt=C.map(c=>(conS&&c.s?c.s+'\n':'')+c.t+(c.n?'\n'+c.n:''));let ev;if(v==='v1'){const b=new Int8Array(await(await fetch('vectores.bin')).arrayBuffer());ev=C.map((_,i)=>{const x=Float32Array.from(b.subarray(i*384,(i+1)*384));const m=Math.sqrt(dot(x,x));return x.map(y=>y/m)});}
+for(const v of V){const C=D[v.slice(0,2)],conS=v.endsWith('s'),txt=C.map(c=>(conS&&c.s?c.s+'\n':'')+c.t+(c.n?'\n'+c.n:''));let ev;if(v==='v1'&&!BGE){const b=new Int8Array(await(await fetch('vectores.bin')).arrayBuffer());ev=C.map((_,i)=>{const x=Float32Array.from(b.subarray(i*384,(i+1)*384));const m=Math.sqrt(dot(x,x));return x.map(y=>y/m)});}
+else if(BGE){ev=await todos(txt.map(t=>({k:'emb',t})),v+' bge')}
 else{const w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'});ev=[];for(let i=0;i<txt.length;i++){ev.push(await new Promise((a,b)=>{w.onmessage=({data:d})=>d.e?b(d.e):a(d.r);w.postMessage({k:'emb',dt:'fp32',t:'passage: '+txt[i]})}));st=v+' fp32 '+i+'/'+txt.length;}w.terminate();}
 const all=C.map((_,i)=>i),R=qs.map((p,i)=>{const s=ev.map(e=>dot(e,eq[i])),g=ev.map(e=>dot(e,eg[i])),m=s.map((x,j)=>(x+g[j])/2);return{s,g,m}});
 const rep=(n,f)=>{for(const s of S)log.push([v,s,n,met(qs.map((p,i)=>p.s===s?f(p,i):0).filter(x=>x))].join(' | '))};
