@@ -13,6 +13,8 @@ export interface Project {
   stack: string[];
   /** null = todavia sin repo publico. La tarjeta se pinta sin enlace. */
   repo: string | null;
+  /** Demo en linea. Si existe, la tarjeta lleva ahi y no al repo. */
+  demo?: string;
 }
 
 export interface Skill {

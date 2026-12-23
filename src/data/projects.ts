@@ -14,6 +14,7 @@ export const PROJECTS: readonly Project[] = [
     metric: 'Recall@20 91%',
     stack: ['Python', 'RAG', 'ChromaDB', 'Gemma 3'],
     repo: PROYECTO('01-ia-engineering/rag-regulacion-bancaria'),
+    demo: `${import.meta.env.BASE_URL}asistente/`,
   },
   {
     title: 'Home Credit · GCI World 2026',

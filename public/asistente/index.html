@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de regulación bancaria · Demo</title>
+<meta name="description" content="Pregunta en español sobre la Ley de Instituciones de Crédito y encuentra el artículo que responde. Funciona dentro de tu navegador.">
+<meta property="og:title" content="Asistente de regulación bancaria · Demo">
+<meta property="og:description" content="Pregunta en español y encuentra el artículo de la ley que responde. Sin servidor: todo corre en tu navegador.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2);font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900;font-display:swap}
+:root{--void:#0a0a0b;--iron:#17171a;--line:#2c2c31;--blood:#ff2e3a;--bone:#f2ede3;--ash:#a3a3a9}
+*{box-sizing:border-box;margin:0}
+body{background:var(--void);color:var(--bone);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;min-height:100vh}
+.w{max-width:52rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+a{color:var(--bone);text-underline-offset:.2em}
+header{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--ash)}
+h1{font:400 clamp(2.5rem,8.5vw,4.75rem)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:3rem 0 1rem;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blood)}
+.lead{max-width:38rem;color:#d8d3c9}
+form{display:flex;margin:2rem 0 1rem}
+input{flex:1;min-width:0;font:inherit;color:var(--void);background:var(--bone);border:0;border-radius:0;padding:.95rem 1rem}
+input::placeholder{color:#6b675f}
+button{font:inherit;cursor:pointer;border-radius:0}
+form button{background:var(--blood);color:var(--void);border:0;font-weight:700;padding:0 1.5rem}
+form button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+input:focus-visible{outline-color:var(--blood)}
+.ej{display:flex;flex-wrap:wrap;gap:.5rem}
+.ej button{background:none;color:var(--bone);border:1px solid var(--line);padding:.5rem .8rem;font-size:.92rem;line-height:1.35;text-align:left}
+.ej button:hover{border-color:var(--blood)}
+.nota{font-size:.9rem;color:var(--ash);margin-top:1rem}
+#estado{margin-top:2.25rem;min-height:1.65em}
+.barra{height:6px;background:var(--iron);margin-top:.6rem}.barra i{display:block;height:100%;width:0;background:var(--blood);transition:width .2s}
+ol{list-style:none;padding:0;margin-top:1rem;display:grid;gap:1rem}
+li{background:var(--iron);padding:1.25rem 1.35rem}
+li.uno{border-top:6px solid var(--blood)}
+li h2{font:400 1.75rem/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+li:not(.uno) h2{font-size:1.3rem}
+.t{white-space:pre-line;margin-top:.7rem;color:#ddd8ce;overflow-wrap:anywhere}
+.g{margin-top:.8rem;font-size:.9rem;color:var(--ash)}
+.mas{background:none;border:0;padding:.35rem 0;margin-top:.35rem;color:var(--bone);text-decoration:underline;text-underline-offset:.2em}
+section{margin-top:4rem;border-top:1px solid var(--line);padding-top:2rem}
+section h2{font:400 1.75rem/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:.8rem}
+section p+p{margin-top:.8rem}
+table{border-collapse:collapse;margin:1.2rem 0;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .75rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ash);font-size:.9rem}
+@media (max-width:34rem){form{flex-direction:column}form button{padding:.9rem}}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a href="../">Brandon Uriel García Sánchez</a><a href="https://github.com/CatoXP/portfolio-data-science/tree/main/01-ia-engineering/rag-regulacion-bancaria">Código</a></header>
+<main>
+<h1>Pregúntale a la <em>ley bancaria</em></h1>
+<p class="lead">Escribe tu duda con tus palabras. El buscador revisa los 481 artículos de la Ley de Instituciones de Crédito y te muestra los que mejor responden.</p>
+<form id="f"><input id="q" aria-label="Tu pregunta" placeholder="¿Quién vigila a los bancos?" maxlength="300" autocomplete="off" required><button id="b">Buscar</button></form>
+<div class="ej" id="ej" aria-label="Preguntas de ejemplo"></div>
+<p class="nota" id="aviso">La primera búsqueda descarga unos 250 MB de modelos, así que conviene usar wifi. Después quedan guardados en tu navegador. Tu pregunta no sale de tu dispositivo.</p>
+<div id="estado" role="status" aria-live="polite"></div>
+<div class="barra" id="barra" hidden><i></i></div>
+<ol id="r"></ol>
+</main>
+<section>
+<h2>Cómo funciona</h2>
+<p>Primero, un modelo de embeddings convierte tu pregunta en números y encuentra los fragmentos de la ley con el significado más parecido. Luego, un segundo modelo lee tu pregunta junto a cada fragmento y los reordena.</p>
+<table><thead><tr><th>22 preguntas de prueba</th><th>Artículo correcto entre los 5 primeros</th><th>MRR</th></tr></thead><tbody id="m"><tr><td>Solo embeddings</td><td>16 de 22 (73%)</td><td>0.42</td></tr><tr><td>Con reordenamiento</td><td>18 de 22 (82%)</td><td>0.71</td></tr></tbody></table>
+<p>El MRR mide qué tan arriba aparece el artículo correcto: 1 sería siempre en primer lugar. Con solo 22 preguntas, estos números son una referencia, no una garantía.</p>
+<p>Esta demo cubre la búsqueda. En la <a href="https://github.com/CatoXP/portfolio-data-science/tree/main/01-ia-engineering/rag-regulacion-bancaria">versión completa</a>, un modelo de lenguaje local (Gemma 3) redacta la respuesta y cita el artículo.</p>
+<p class="nota">Texto de la Ley de Instituciones de Crédito con última reforma publicada en el DOF el 14 de noviembre de 2025. Proyecto educativo: no es asesoría legal. Consulta siempre el <a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lic.htm">texto oficial</a>.</p>
+</section>
+</div>
+<script>
+const $=(i)=>document.getElementById(i),est=$('estado'),barra=$('barra'),lista=$('r');
+let w,listo=false,n=0,trabajando=false;
+const EJ=['¿Qué deben hacer los bancos para prevenir el lavado de dinero?','¿Quién recibe el dinero de una cuenta si el titular muere?','¿Un banco puede dar información de mis cuentas a cualquiera?','¿Qué pasa con una cuenta que nadie ha movido en años?'];
+for(const t of EJ){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(!trabajando){$('q').value=t;preguntar(t)}};$('ej').append(b)}
+function ocupado(v){trabajando=v;$('b').disabled=v}
+function avance(p){barra.hidden=p==null;if(p!=null)barra.firstElementChild.style.width=Math.round(p*100)+'%'}
+function pintar(rs){
+  lista.replaceChildren(...rs.map((d,i)=>{
+    const li=document.createElement('li');if(!i)li.className='uno';
+    const h=document.createElement('h2');h.textContent='Artículo '+d.a;
+    const cuerpo=d.t.replace(/^Artículo [^\n]{1,25}?\.-\s*/,''),p=document.createElement('p');p.className='t';li.append(h,p);
+    const largo=i?260:620;
+    if(cuerpo.length>largo+80){
+      const corto=cuerpo.slice(0,cuerpo.lastIndexOf(' ',largo))+'…',b=document.createElement('button');
+      p.textContent=corto;b.className='mas';b.type='button';b.textContent='Ver fragmento completo';b.setAttribute('aria-expanded','false');
+      b.onclick=()=>{const a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!a);p.textContent=a?corto:cuerpo;b.textContent=a?'Ver fragmento completo':'Ver menos'};li.append(b)
+    }else p.textContent=cuerpo;
+    if(d.n){const g=document.createElement('p');g.className='g';g.textContent=d.n;li.append(g)}
+    return li}))}
+function recibir({data:d}){
+  if(d.tipo==='avance'){if(!listo){est.textContent='Descargando modelos: '+Math.round(d.listo/1e6)+' de '+Math.round(d.total/1e6)+' MB';avance(d.listo/d.total)}}
+  else if(d.tipo==='listo'){listo=true;avance(null);$('aviso').textContent='Modelos listos. Tu pregunta no sale de tu dispositivo.';est.textContent='Buscando…'}
+  else if(d.tipo==='primero'&&d.id===n){pintar(d.salida);est.textContent='Primeros resultados. Releyendo para ordenarlos mejor…';avance(0)}
+  else if(d.tipo==='leyendo'){avance(d.n/d.de)}
+  else if(d.tipo==='respuesta'&&d.id===n){pintar(d.salida);avance(null);est.textContent='Los artículos que mejor responden, del más al menos relevante:';ocupado(false)}
+  else if(d.tipo==='error')fallo(d.texto)}
+function fallo(t){console.error(t);avance(null);ocupado(false);if(!listo){w&&w.terminate();w=null}est.textContent='No se pudo completar. Revisa tu conexión y vuelve a intentar; en celulares con poca memoria puede no funcionar.'}
+function preguntar(q){
+  q=q.trim();if(!q||trabajando)return;ocupado(true);lista.replaceChildren();est.textContent=listo?'Buscando…':'Preparando la descarga…';
+  if(!w){w=new Worker('motor.js?v=2',{type:'module'});w.onmessage=recibir;w.onerror=(e)=>fallo(e.message)}
+  w.postMessage({tipo:'buscar',q,id:++n})}
+$('f').onsubmit=(e)=>{e.preventDefault();preguntar($('q').value)};
+</script>
+</body>
+</html>
