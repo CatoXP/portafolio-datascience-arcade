@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asistente de regulación bancaria · Demo</title>
-<meta name="description" content="Pregunta en español sobre la Ley de Instituciones de Crédito y encuentra el artículo que responde. Funciona dentro de tu navegador.">
+<meta name="description" content="Pregunta en español y encuentra los artículos más cercanos de la Ley de Instituciones de Crédito. Funciona dentro de tu navegador.">
 <meta property="og:title" content="Asistente de regulación bancaria · Demo">
-<meta property="og:description" content="Pregunta en español y encuentra el artículo de la ley que responde. Sin servidor: todo corre en tu navegador.">
+<meta property="og:description" content="Pregunta en español y encuentra los artículos más cercanos de la ley. Sin servidor: todo corre en tu navegador.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -58,7 +58,7 @@ th{font-weight:600;color:var(--ash);font-size:.9rem}
 <header><a href="../">Brandon Uriel García Sánchez</a><a href="https://github.com/CatoXP/portfolio-data-science/tree/main/01-ia-engineering/rag-regulacion-bancaria">Código</a></header>
 <main>
 <h1>Pregúntale a la <em>ley bancaria</em></h1>
-<p class="lead">Escribe tu duda con tus palabras. El buscador revisa los 481 artículos de la Ley de Instituciones de Crédito y te muestra los que mejor responden.</p>
+<p class="lead">Escribe tu duda con tus palabras. El buscador revisa los 481 artículos de la Ley de Instituciones de Crédito y te muestra los más cercanos a tu pregunta.</p>
 <form id="f"><input id="q" aria-label="Tu pregunta" placeholder="¿Quién vigila a los bancos?" maxlength="300" autocomplete="off" required><button id="b">Buscar</button></form>
 <div class="ej" id="ej" aria-label="Preguntas de ejemplo"></div>
 <p class="nota" id="aviso">La primera búsqueda descarga unos 250 MB de modelos, así que conviene usar wifi. Después quedan guardados en tu navegador. Tu pregunta no sale de tu dispositivo.</p>
@@ -100,7 +100,7 @@ function recibir({data:d}){
   else if(d.tipo==='listo'){listo=true;avance(null);$('aviso').textContent='Modelos listos. Tu pregunta no sale de tu dispositivo.';est.textContent='Buscando…'}
   else if(d.tipo==='primero'&&d.id===n){pintar(d.salida);est.textContent='Primeros resultados. Releyendo para ordenarlos mejor…';avance(0)}
   else if(d.tipo==='leyendo'){avance(d.n/d.de)}
-  else if(d.tipo==='respuesta'&&d.id===n){pintar(d.salida);avance(null);est.textContent='Los artículos que mejor responden, del más al menos relevante:';ocupado(false)}
+  else if(d.tipo==='respuesta'&&d.id===n){pintar(d.salida);avance(null);est.textContent='Los artículos más cercanos a tu pregunta. Revísalos: siempre muestra tres, aunque esta ley no trate tu tema.';ocupado(false)}
   else if(d.tipo==='error')fallo(d.texto)}
 function fallo(t){console.error(t);avance(null);ocupado(false);if(!listo){w&&w.terminate();w=null}est.textContent='No se pudo completar. Revisa tu conexión y vuelve a intentar; en celulares con poca memoria puede no funcionar.'}
 function preguntar(q){
