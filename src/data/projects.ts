@@ -36,9 +36,9 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     title: 'Traductor de subtítulos en vivo',
-    desc: 'Aplicación de escritorio que lee subtítulos en inglés de la pantalla, los traduce sin conexión y los muestra en español sobre el video. La lectura quedó 11 veces más rápida tras medir cada etapa.',
-    metric: '226 ms por línea',
-    stack: ['Python', 'OCR', 'Argos Translate', 'Tkinter'],
+    desc: 'Aplicación de escritorio que lee subtítulos en inglés de la pantalla, los traduce sin conexión y los muestra en español sobre el video. Separa turnos y oraciones antes de traducir, y solo vuelve a leer cuando el texto cambia.',
+    metric: '92% leídos sin error',
+    stack: ['Python', 'OCR', 'CTranslate2', 'Tkinter'],
     repo: PROYECTO('01-ia-engineering/traductor-subtitulos-live'),
     slides: SLIDES('traductor'),
   },
