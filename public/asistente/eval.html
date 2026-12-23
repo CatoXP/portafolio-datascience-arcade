@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf8><meta name=robots content=noindex><title>eval</title><pre id=o>cargando</pre><script type=module>
-const w=new Worker('motor.js?v=2',{type:'module'}),o=document.getElementById('o');w.onerror=e=>o.textContent='ERR '+e.message;
-w.onmessage=({data:d})=>{if(d.tipo==='avance')o.textContent='bajando '+(d.listo/1e6|0)+'/'+(d.total/1e6|0)+' MB';if(d.tipo==='error')o.textContent='ERROR '+d.texto;if(d.tipo==='eval')o.textContent=(d.m?'FIN '+JSON.stringify(d.m)+'\n':'')+d.filas.map(f=>[f.embeddings,f.final,f.ms+'ms',f.q].join(' | ')).join('\n')};
+<!doctype html><meta charset=utf8><meta name=robots content=noindex><title>Evaluación</title><pre id=o>cargando</pre><script type=module>
+const w=new Worker('motor.js?v=3',{type:'module'}),o=document.getElementById('o');w.onerror=e=>o.textContent='ERR '+e.message;
+w.onmessage=({data:d})=>{if(d.tipo==='avance')o.textContent='bajando '+(d.listo/1e6|0)+'/'+(d.total/1e6|0)+' MB';if(d.tipo==='error')o.textContent='ERROR '+d.texto;if(d.tipo==='eval')o.textContent=(d.m?'FIN\n'+Object.entries(d.m).map(([k,v])=>k+' '+JSON.stringify(v)).join('\n')+'\n':'')+d.filas.map(f=>[f.grupo,f.embeddings,f.final,f.puntaje,f.ms+'ms',f.q].join(' | ')).join('\n')};
 w.postMessage({tipo:'evaluar',preguntas:await(await fetch('preguntas.json')).json()});</script>

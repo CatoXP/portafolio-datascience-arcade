@@ -20,7 +20,7 @@ async function iniciar() {
     const v = Object.values(archivos);
     postMessage({ tipo: 'avance', listo: v.reduce((s, x) => s + x[0], 0), total: v.reduce((s, x) => s + x[1], 0) });
   };
-  const [a, b] = await Promise.all([fetch(new URL('ley.json', base)).then((r) => r.json()), fetch(new URL('vectores.bin', base)).then((r) => r.arrayBuffer())]);
+  const [a, b] = await Promise.all([fetch(new URL('ley.json?v=3', base)).then((r) => r.json()), fetch(new URL('vectores.bin?v=3', base)).then((r) => r.arrayBuffer())]);
   ley = a; vec = new Int8Array(b);
   normas = ley.map((_, i) => { let s = 0; for (let j = 0; j < DIM; j++) s += vec[i * DIM + j] ** 2; return Math.sqrt(s); });
   const R = 'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1';
@@ -63,15 +63,21 @@ function porArticulo(ids, s, n = 3) {
   return out;
 }
 
+/* Mide la búsqueda con preguntas que ya tienen su artículo verificado.
+   Se cuenta por artículo: dos fragmentos del mismo no ocupan dos lugares. */
 async function evaluar(preg) {
-  const filas = [], m = {};
-  const pos = (l, ok) => { const i = l.findIndex((k) => ok.includes(ley[k].a)); return i < 0 ? 999 : i + 1; };
-  for (const { pregunta: q, articulos: ok } of preg) {
+  const filas = [];
+  const pos = (l, ok) => { const i = [...new Set(l.map((k) => ley[k].a))].findIndex((a) => ok.includes(a)); return i < 0 ? 999 : i + 1; };
+  for (const { pregunta: q, articulos: ok = [], grupo = 'original' } of preg) {
     const t = performance.now(), r = await buscar(q);
-    filas.push({ q, embeddings: pos(r.ov, ok), final: pos(r.ids.map((x) => x[0]), ok), ms: Math.round(performance.now() - t) });
+    filas.push({ q, grupo, embeddings: pos(r.ov, ok), final: pos(r.ids.map((x) => x[0]), ok), puntaje: +r.ids[0][1].toFixed(2), ms: Math.round(performance.now() - t) });
     postMessage({ tipo: 'eval', filas });
   }
-  for (const k of ['embeddings', 'final']) m[k] = { r5: filas.filter((f) => f[k] <= 5).length, r20: filas.filter((f) => f[k] <= 20).length, mrr: (filas.reduce((s, f) => s + (f[k] <= 5 ? 1 / f[k] : 0), 0) / filas.length).toFixed(3) };
+  const m = {}, con = filas.filter((f) => f.grupo !== 'sin respuesta');
+  for (const g of ['total', ...new Set(con.map((f) => f.grupo))]) for (const k of ['embeddings', 'final']) {
+    const f = con.filter((x) => g === 'total' || x.grupo === g), n = (c) => f.filter((x) => x[k] <= c).length;
+    m[g + ' · ' + k] = { n: f.length, r1: n(1), r3: n(3), r5: n(5), r12: n(12), mrr: +(f.reduce((s, x) => s + (x[k] <= 5 ? 1 / x[k] : 0), 0) / f.length).toFixed(3) };
+  }
   postMessage({ tipo: 'eval', filas, m });
 }
 

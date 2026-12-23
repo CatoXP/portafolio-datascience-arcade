@@ -58,7 +58,7 @@ th{font-weight:600;color:var(--ash);font-size:.9rem}
 <header><a href="../">Brandon Uriel García Sánchez</a><a href="https://github.com/CatoXP/portfolio-data-science/tree/main/01-ia-engineering/rag-regulacion-bancaria">Código</a></header>
 <main>
 <h1>Pregúntale a la <em>ley bancaria</em></h1>
-<p class="lead">Escribe tu duda con tus palabras. El buscador revisa los 481 artículos de la Ley de Instituciones de Crédito y te muestra los más cercanos a tu pregunta.</p>
+<p class="lead">Escribe tu duda con tus palabras. El buscador revisa los 443 artículos vigentes de la Ley de Instituciones de Crédito y te muestra los más cercanos a tu pregunta.</p>
 <form id="f"><input id="q" aria-label="Tu pregunta" placeholder="¿Quién vigila a los bancos?" maxlength="300" autocomplete="off" required><button id="b">Buscar</button></form>
 <div class="ej" id="ej" aria-label="Preguntas de ejemplo"></div>
 <p class="nota" id="aviso">La primera búsqueda descarga unos 250 MB de modelos, así que conviene usar wifi. Después quedan guardados en tu navegador. Tu pregunta no sale de tu dispositivo.</p>
@@ -105,7 +105,7 @@ function recibir({data:d}){
 function fallo(t){console.error(t);avance(null);ocupado(false);if(!listo){w&&w.terminate();w=null}est.textContent='No se pudo completar. Revisa tu conexión y vuelve a intentar; en celulares con poca memoria puede no funcionar.'}
 function preguntar(q){
   q=q.trim();if(!q||trabajando)return;ocupado(true);lista.replaceChildren();est.textContent=listo?'Buscando…':'Preparando la descarga…';
-  if(!w){w=new Worker('motor.js?v=2',{type:'module'});w.onmessage=recibir;w.onerror=(e)=>fallo(e.message)}
+  if(!w){w=new Worker('motor.js?v=3',{type:'module'});w.onmessage=recibir;w.onerror=(e)=>fallo(e.message)}
   w.postMessage({tipo:'buscar',q,id:++n})}
 $('f').onsubmit=(e)=>{e.preventDefault();preguntar($('q').value)};
 </script>
