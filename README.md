@@ -1,9 +1,18 @@
-# portafolio-datascience-arcade
+# Portafolio web de Brandon Uriel García Sánchez
 
-Portafolio personal de **Brandon Uriel García Sánchez** (CatoXP / BUGS), con una
-dirección visual de menú de consola: rojo, negro y crema, paneles inclinados,
-tipografía condensada enorme tipo recorte de revista y transiciones agresivas.
+**Sitio interactivo con mis proyectos de ingeniería de IA y machine learning, y una demo de búsqueda con IA que corre por completo en el navegador**
 
+[![Ver el sitio](https://img.shields.io/badge/Ver_el_sitio-ff2e3a?style=flat-square)](https://catoxp.github.io/portafolio-datascience-arcade/) [![Demo de IA](https://img.shields.io/badge/Demo-Asistente_bancario-ff2e3a?style=flat-square)](https://catoxp.github.io/portafolio-datascience-arcade/asistente/) [![Portafolio](https://img.shields.io/badge/Código_de_los_proyectos-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![React](https://img.shields.io/badge/React_19-17171a?style=flat-square&logo=react&logoColor=ff2e3a) ![TypeScript](https://img.shields.io/badge/TypeScript-17171a?style=flat-square&logo=typescript&logoColor=ff2e3a) ![Transformers.js](https://img.shields.io/badge/Transformers.js-17171a?style=flat-square&logo=huggingface&logoColor=ff2e3a)
+
+## Qué incluye
+
+| Sección | Contenido |
+|---|---|
+| [Portafolio](https://catoxp.github.io/portafolio-datascience-arcade/) | Perfil, seis proyectos con su métrica principal, herramientas y contacto |
+| [Asistente de regulación bancaria](https://catoxp.github.io/portafolio-datascience-arcade/asistente/) | Busca en los 443 artículos vigentes de la Ley de Instituciones de Crédito. Dos modelos de IA corren en el dispositivo: la pregunta no se envía a ningún servidor |
+| [Presentaciones](https://catoxp.github.io/portafolio-datascience-arcade/presentaciones/rag-regulacion-bancaria/) | Siete proyectos explicados en nueve láminas cada uno: problema, método, resultados y límites |
+
+La interfaz está inspirada en los menús de consola y se puede recorrer con teclado o con el mouse.
 
 ---
 
@@ -35,6 +44,7 @@ Un estilo visual se puede evocar; los assets no se toman prestados.
   `transform` y `@keyframes`.
 - Sin librería de animación. Todo sale con keyframes CSS y la Web Animations API.
 - Sin router, sin backend, sin base de datos.
+- Demo de búsqueda: Transformers.js en un Web Worker, con embeddings y re-ranking cuantizados.
 
 Peso: ~68 kB de JS y ~5 kB de CSS, ambos comprimidos con gzip.
 
@@ -100,6 +110,9 @@ src/
 ├─ components/    Menú, secciones, overlay del barrido, fondo
 ├─ lib/           Sonido sintetizado, rutas de assets, utilidades
 └─ styles/        Tokens, reset, geometría, movimiento, layout
+public/
+├─ asistente/     Demo de búsqueda con IA y su evaluación
+└─ presentaciones/  Una página y un PDF por proyecto
 ```
 
 El contenido vive en `src/data/*.ts`, separado de la presentación. Para añadir
