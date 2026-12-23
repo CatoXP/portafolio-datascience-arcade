@@ -5,18 +5,18 @@ export const PROFILE = {
   aliases: ['CatoXP', 'BUGS'],
 
   /** Posicionamiento principal. Es lo primero que se lee bajo el nombre. */
-  headline: 'Ciencia de datos e inteligencia artificial',
+  headline: 'Científico de datos · ML & AI Engineering',
   /** Los tres ejes en los que quiero que me lean. */
   roles: ['Inteligencia artificial', 'Machine learning', 'Finanzas'],
   place: 'Ciudad de México',
 
   bio: [
-    'Soy Uriel. Estudio **Ciencias de Datos para Negocios** en la Universidad Nacional Rosario Castellanos (UNRC), en Ciudad de México, y termino en diciembre de 2028. Antes hice la carrera técnica en Programación en el CETIS 3.',
-    'Lo que más me gusta es la **inteligencia artificial**: entender cómo funciona por dentro y construir cosas que se puedan probar y explicar. Aprendo haciendo proyectos y cuento también lo que no salió.',
-    'Uno de mis proyectos es un **asistente que responde preguntas sobre la ley bancaria mexicana** citando el artículo. Corre completo en mi computadora y, si la ley no trae la respuesta, lo dice en lugar de inventar.',
-    'Desde mayo de 2026 soy **becario de desarrollo y automatización en HSBC Global Service Centre México**, en el área de reportería regulatoria: desarrollo programas en Python para procesos internos y preparo reportes mensuales.',
-    'Antes trabajé dos años en Maxi con **bases de datos**: mejoré la estructura y las consultas SQL, con 30% menos tiempo de procesamiento, y analicé el historial de ventas para decidir qué reabastecer.',
-    'Participé en la competencia de machine learning de **GCI World 2026**, el programa del Matsuo-Iwasawa Lab de la Universidad de Tokio (AUC de 0.774 en el leaderboard público), y soy parte del programa de mentoría **Inroads México**.',
+    'Soy **científico de datos con enfoque en machine learning e ingeniería de IA**. Curso la Licenciatura en Ciencias de Datos para Negocios en la Universidad Nacional Rosario Castellanos (UNRC), en Ciudad de México, con finalización prevista para diciembre de 2028, y cuento con carrera técnica en Programación por el CETIS 3.',
+    'Desarrollo **modelos predictivos y sistemas RAG con LLMs** aplicados a finanzas, riesgo crediticio y regulación bancaria. En cada proyecto priorizo tres cosas: una evaluación medible, resultados explicables y documentación clara, incluidas las limitaciones.',
+    'Entre mis proyectos está un **asistente de regulación bancaria** que responde consultas sobre la Ley de Instituciones de Crédito citando el artículo correspondiente. Se ejecuta por completo en local y, cuando la ley no contiene la respuesta, lo indica.',
+    'Desde mayo de 2026 soy **becario de desarrollo y automatización en HSBC Global Service Centre México**, en el área de reportería regulatoria, donde desarrollo programas en Python para procesos internos y genero reportes mensuales.',
+    'Anteriormente fui **administrador de base de datos y BI** en Maxi durante dos años. Optimicé la estructura y las consultas SQL, con una reducción de 30% en los tiempos de procesamiento, y analicé datos históricos de ventas para decisiones de reabastecimiento.',
+    'Participé en la competencia de machine learning de **GCI World 2026**, el programa del Matsuo-Iwasawa Lab de la Universidad de Tokio (AUC de 0.774 en el leaderboard público), y formo parte del programa de mentoría **Inroads México**.',
   ],
 
   facts: [

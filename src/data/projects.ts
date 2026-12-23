@@ -9,8 +9,8 @@ const PROYECTO = (ruta: string) => `${PORTAFOLIO}/tree/main/${ruta}`;
 
 export const PROJECTS: readonly Project[] = [
   {
-    title: 'Asistente de ley bancaria (RAG)',
-    desc: 'Responde preguntas sobre la Ley de Instituciones de Crédito citando el artículo, y avisa cuando la ley no trae la respuesta. Todo corre en local. En 22 preguntas de prueba, el artículo correcto quedó entre los 20 candidatos el 91% de las veces.',
+    title: 'Asistente de regulación bancaria (RAG)',
+    desc: 'Sistema RAG que responde consultas sobre la Ley de Instituciones de Crédito citando el artículo correspondiente e indica cuando la ley no contiene la respuesta. Ejecución 100% local. Recall@20 de 91% en una evaluación de 22 preguntas.',
     metric: 'Recall@20 91%',
     stack: ['Python', 'RAG', 'ChromaDB', 'Gemma 3'],
     repo: PROYECTO('01-ia-engineering/rag-regulacion-bancaria'),
@@ -31,7 +31,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     title: 'Traductor de subtítulos en vivo',
-    desc: 'Lee los subtítulos en inglés que aparecen en la pantalla, los traduce sin internet y los muestra en español encima del video.',
+    desc: 'Aplicación de escritorio que reconoce subtítulos en inglés mediante OCR, los traduce al español sin conexión y los muestra superpuestos al video en tiempo real.',
     metric: '~230 ms por línea',
     stack: ['Python', 'OCR', 'Argos Translate', 'Tkinter'],
     repo: PROYECTO('01-ia-engineering/traductor-subtitulos-live'),
@@ -44,7 +44,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     title: 'Detección de bovinos',
-    desc: 'Detector que encuentra vacas en fotos y video. El dataset lo armé desde cero: recolección, limpieza y etiquetado a mano de 391 imágenes. Incluye un prototipo de alerta de fiebre probado con datos simulados.',
+    desc: 'Detección de ganado en imágenes y video con YOLOv8 y transfer learning. Dataset propio de 391 imágenes: recolección, limpieza y etiquetado manual. Incluye un prototipo de alerta de fiebre evaluado con datos simulados.',
     metric: 'mAP50 0.85',
     stack: ['Python', 'OpenCV', 'YOLOv8'],
     repo: 'https://github.com/CatoXP/deteccion-bovinos-cnn',

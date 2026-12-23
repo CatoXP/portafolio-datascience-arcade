@@ -13,7 +13,7 @@ export function Contacto() {
 
       <div className="contact">
         <p className="prose" data-stagger style={{ ['--i' as string]: 2 }}>
-          ¿Trabajas en IA, estás empezando o quieres armar algo? Escríbeme.
+          Abierto a proyectos y colaboraciones en ciencia de datos, machine learning e inteligencia artificial.
           El camino más rápido es el correo.
         </p>
 
