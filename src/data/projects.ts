@@ -37,12 +37,6 @@ export const PROJECTS: readonly Project[] = [
     repo: PROYECTO('01-ia-engineering/traductor-subtitulos-live'),
   },
   {
-    title: 'Deserción escolar en la UNRC',
-    desc: 'Investigación formal sobre los factores asociados al abandono escolar, con análisis exploratorio y un tablero en Power BI para que el área académica pueda explorar los cortes por su cuenta.',
-    stack: ['Python', 'Power BI', 'Estadística'],
-    repo: 'https://github.com/CatoXP/desercion-escolar-eda',
-  },
-  {
     title: 'Detección de bovinos',
     desc: 'Detección de ganado en imágenes y video con YOLOv8 y transfer learning. Dataset propio de 391 imágenes: recolección, limpieza y etiquetado manual. Incluye un prototipo de alerta de fiebre evaluado con datos simulados.',
     metric: 'mAP50 0.85',
