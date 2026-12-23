@@ -105,12 +105,6 @@ src/
 El contenido vive en `src/data/*.ts`, separado de la presentación. Para añadir
 un proyecto o cambiar un enlace no hace falta tocar ningún componente.
 
-### Pendiente
-
-Los cinco proyectos tienen `repo: null` en `src/data/projects.ts`. Mientras siga
-así, la tarjeta se pinta sin enlace y con la etiqueta "repo pendiente" en vez de
-fingir un link roto. Al rellenar la URL, la tarjeta pasa a ser un enlace sola.
-
 ---
 
 ## Dos reglas de la casa

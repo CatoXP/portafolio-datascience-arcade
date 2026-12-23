@@ -1,41 +1,40 @@
 import type { Project } from './types';
 
-/* AML y churn no tienen repositorio propio todavia: apuntan al portafolio
-   general, que es donde vive el trabajo. Credit scoring y Home Credit viven en
-   su propia carpeta dentro del portafolio. Cuando cada uno tenga su repo
-   dedicado basta cambiar la URL aqui.
+/* Cada proyecto apunta directo a su carpeta o a su propio repositorio.
 
    Un `repo` en null se pinta sin enlace y con la etiqueta "repo pendiente",
    en vez de fingir un link roto. */
 const PORTAFOLIO = 'https://github.com/CatoXP/portfolio-data-science';
-const PROYECTO = (slug: string) => `${PORTAFOLIO}/tree/main/proyectos/${slug}`;
+const PROYECTO = (ruta: string) => `${PORTAFOLIO}/tree/main/${ruta}`;
 
 export const PROJECTS: readonly Project[] = [
+  {
+    title: 'Asistente de ley bancaria (RAG)',
+    desc: 'Responde preguntas sobre la Ley de Instituciones de Crédito citando el artículo, y avisa cuando la ley no trae la respuesta. Todo corre en local. En 22 preguntas de prueba, el artículo correcto quedó entre los 20 candidatos el 91% de las veces.',
+    metric: 'Recall@20 91%',
+    stack: ['Python', 'RAG', 'ChromaDB', 'Gemma 3'],
+    repo: PROYECTO('01-ia-engineering/rag-regulacion-bancaria'),
+  },
   {
     title: 'Home Credit · GCI World 2026',
     desc: 'Competencia de machine learning de la Universidad de Tokio (Matsuo-Iwasawa Lab): predecir el impago de 61,500 clientes. Recuperé el plazo y la tasa de interés ocultos despejando la fórmula de anualidades, identifiqué solicitudes de la misma persona y armé un ensamble de cuatro modelos validado sin fuga de datos.',
     metric: 'AUC 0.774 · leaderboard',
     stack: ['Python', 'LightGBM', 'XGBoost', 'CatBoost'],
-    repo: PROYECTO('home-credit-default-risk-gci-utokyo'),
+    repo: PROYECTO('02-machine-learning/home-credit-default-risk-gci-utokyo'),
   },
   {
     title: 'Credit scoring',
     desc: 'Modelo end-to-end de riesgo de incumplimiento sobre el dataset "Give Me Some Credit": limpieza, feature engineering y explicabilidad con SHAP para identificar los factores de riesgo dominantes.',
     metric: 'AUC-ROC 0.861',
     stack: ['Python', 'Pandas', 'scikit-learn', 'SHAP'],
-    repo: PROYECTO('credit-scoring-predicting'),
+    repo: PROYECTO('02-machine-learning/credit-scoring-predicting'),
   },
   {
-    title: 'Detección de lavado de dinero',
-    desc: 'Monitoreo de transacciones sobre el dataset SAML-D. Detección de patrones anómalos y generación de alertas para revisión, con el desbalance de clases como problema central.',
-    stack: ['Python', 'scikit-learn', 'Detección de anomalías'],
-    repo: PORTAFOLIO,
-  },
-  {
-    title: 'Retención de clientes en banca',
-    desc: 'Proyecto de churn completo: desde los requerimientos de negocio hasta el despliegue y la validación del modelo en producción, pasando por la definición de la ventana de observación.',
-    stack: ['Python', 'scikit-learn', 'Despliegue'],
-    repo: PORTAFOLIO,
+    title: 'Traductor de subtítulos en vivo',
+    desc: 'Lee los subtítulos en inglés que aparecen en la pantalla, los traduce sin internet y los muestra en español encima del video.',
+    metric: '~230 ms por línea',
+    stack: ['Python', 'OCR', 'Argos Translate', 'Tkinter'],
+    repo: PROYECTO('01-ia-engineering/traductor-subtitulos-live'),
   },
   {
     title: 'Deserción escolar en la UNRC',
@@ -44,10 +43,10 @@ export const PROJECTS: readonly Project[] = [
     repo: 'https://github.com/CatoXP/desercion-escolar-eda',
   },
   {
-    title: 'Detección temprana de patologías bovinas',
-    desc: 'Visión por computadora y sensores para detectar enfermedades en ganado. El dataset se construyó desde cero: recolección, limpieza y etiquetado manual de las imágenes.',
-    metric: '391 imágenes etiquetadas',
-    stack: ['Python', 'OpenCV', 'YOLOv8', 'Random Forest'],
+    title: 'Detección de bovinos',
+    desc: 'Detector que encuentra vacas en fotos y video. El dataset lo armé desde cero: recolección, limpieza y etiquetado a mano de 391 imágenes. Incluye un prototipo de alerta de fiebre probado con datos simulados.',
+    metric: 'mAP50 0.85',
+    stack: ['Python', 'OpenCV', 'YOLOv8'],
     repo: 'https://github.com/CatoXP/deteccion-bovinos-cnn',
   },
   {
