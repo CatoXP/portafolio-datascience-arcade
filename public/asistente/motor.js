@@ -7,6 +7,9 @@ import { env, pipeline, AutoTokenizer, AutoModelForSequenceClassification } from
 env.allowLocalModels = false;
 const DIM = 384;
 const CANDIDATOS = 12;
+/* Si el mejor puntaje queda por debajo, se avisa que la ley quizá no trata el tema.
+   Se eligió con 62 preguntas y se comprobó con otras 40. */
+const COINCIDENCIA_MINIMA = -1.8;
 let ley, vec, normas, extractor, tok, reord;
 
 const orden = (p) => p.map((_, i) => i).sort((a, b) => p[b] - p[a]);
@@ -88,6 +91,6 @@ onmessage = async ({ data }) => {
     if (data.tipo === 'evaluar') return evaluar(data.preguntas);
     const t = performance.now();
     const r = await buscar(data.q, (ids, sim) => postMessage({ tipo: 'primero', id: data.id, salida: porArticulo(ids, sim) }));
-    postMessage({ tipo: 'respuesta', id: data.id, salida: porArticulo(r.ids.map((x) => x[0]), r.s), ms: performance.now() - t });
+    postMessage({ tipo: 'respuesta', id: data.id, salida: porArticulo(r.ids.map((x) => x[0]), r.s), debil: r.ids[0][1] < COINCIDENCIA_MINIMA, ms: performance.now() - t });
   } catch (e) { postMessage({ tipo: 'error', texto: String(e) }); }
 };

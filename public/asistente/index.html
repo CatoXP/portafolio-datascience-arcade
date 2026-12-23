@@ -34,6 +34,7 @@ input:focus-visible{outline-color:var(--blood)}
 .ej button:hover{border-color:var(--blood)}
 .nota{font-size:.9rem;color:var(--ash);margin-top:1rem}
 #estado{margin-top:2.25rem;min-height:1.65em}
+#estado.debil{border-left:6px solid var(--blood);padding-left:.9rem}
 .barra{height:6px;background:var(--iron);margin-top:.6rem}.barra i{display:block;height:100%;width:0;background:var(--blood);transition:width .2s}
 ol{list-style:none;padding:0;margin-top:1rem;display:grid;gap:1rem}
 li{background:var(--iron);padding:1.25rem 1.35rem}
@@ -69,8 +70,9 @@ th{font-weight:600;color:var(--ash);font-size:.9rem}
 <section>
 <h2>Cómo funciona</h2>
 <p>Primero, un modelo de embeddings convierte tu pregunta en números y encuentra los fragmentos de la ley con el significado más parecido. Luego, un segundo modelo lee tu pregunta junto a cada fragmento y los reordena.</p>
-<table><thead><tr><th>22 preguntas de prueba</th><th>Artículo correcto entre los 5 primeros</th><th>MRR</th></tr></thead><tbody id="m"><tr><td>Solo embeddings</td><td>16 de 22 (73%)</td><td>0.42</td></tr><tr><td>Con reordenamiento</td><td>18 de 22 (82%)</td><td>0.71</td></tr></tbody></table>
-<p>El MRR mide qué tan arriba aparece el artículo correcto: 1 sería siempre en primer lugar. Con solo 22 preguntas, estos números son una referencia, no una garantía.</p>
+<table><thead><tr><th>82 preguntas</th><th>En primer lugar</th><th>Entre los 5 primeros</th><th>MRR</th></tr></thead><tbody id="m"><tr><td>Solo embeddings</td><td>32 (39%)</td><td>58 (71%)</td><td>0.50</td></tr><tr><td>Con reordenamiento</td><td>48 (59%)</td><td>62 (76%)</td><td>0.66</td></tr></tbody></table>
+<p>El MRR mide qué tan arriba aparece el artículo correcto: 1 sería siempre en primer lugar. En las 30 preguntas reservadas para la prueba final, el artículo correcto quedó entre los cinco primeros en 25 (83%).</p>
+<p>Si la coincidencia es débil, el buscador te avisa que la ley quizá no trata tu tema. En la prueba detectó 7 de 10 preguntas ajenas a la ley y también marcó 8 de 30 que sí tienen respuesta, así que tómalo como una señal, no como un veredicto.</p>
 <p>Esta demo cubre la búsqueda. En la <a href="https://github.com/CatoXP/portfolio-data-science/tree/main/01-ia-engineering/rag-regulacion-bancaria">versión completa</a>, un modelo de lenguaje local (Gemma 3) redacta la respuesta y cita el artículo.</p>
 <p class="nota">Texto de la Ley de Instituciones de Crédito con última reforma publicada en el DOF el 14 de noviembre de 2025. Proyecto educativo: no es asesoría legal. Consulta siempre el <a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lic.htm">texto oficial</a>.</p>
 </section>
@@ -100,12 +102,12 @@ function recibir({data:d}){
   else if(d.tipo==='listo'){listo=true;avance(null);$('aviso').textContent='Modelos listos. Tu pregunta no sale de tu dispositivo.';est.textContent='Buscando…'}
   else if(d.tipo==='primero'&&d.id===n){pintar(d.salida);est.textContent='Primeros resultados. Releyendo para ordenarlos mejor…';avance(0)}
   else if(d.tipo==='leyendo'){avance(d.n/d.de)}
-  else if(d.tipo==='respuesta'&&d.id===n){pintar(d.salida);avance(null);est.textContent='Los artículos más cercanos a tu pregunta. Revísalos: siempre muestra tres, aunque esta ley no trate tu tema.';ocupado(false)}
+  else if(d.tipo==='respuesta'&&d.id===n){pintar(d.salida);avance(null);est.classList.toggle('debil',!!d.debil);est.textContent=d.debil?'Coincidencia débil: es posible que esta ley no trate tu tema. Esto es lo más cercano que se encontró.':'Los artículos más cercanos a tu pregunta.';ocupado(false)}
   else if(d.tipo==='error')fallo(d.texto)}
 function fallo(t){console.error(t);avance(null);ocupado(false);if(!listo){w&&w.terminate();w=null}est.textContent='No se pudo completar. Revisa tu conexión y vuelve a intentar; en celulares con poca memoria puede no funcionar.'}
 function preguntar(q){
-  q=q.trim();if(!q||trabajando)return;ocupado(true);lista.replaceChildren();est.textContent=listo?'Buscando…':'Preparando la descarga…';
-  if(!w){w=new Worker('motor.js?v=3',{type:'module'});w.onmessage=recibir;w.onerror=(e)=>fallo(e.message)}
+  q=q.trim();if(!q||trabajando)return;ocupado(true);lista.replaceChildren();est.classList.remove('debil');est.textContent=listo?'Buscando…':'Preparando la descarga…';
+  if(!w){w=new Worker('motor.js?v=4',{type:'module'});w.onmessage=recibir;w.onerror=(e)=>fallo(e.message)}
   w.postMessage({tipo:'buscar',q,id:++n})}
 $('f').onsubmit=(e)=>{e.preventDefault();preguntar($('q').value)};
 </script>

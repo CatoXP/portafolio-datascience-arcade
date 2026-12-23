@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf8><meta name=robots content=noindex><title>lab3</title><body style="margin:0;background:#fff"><canvas id=c width=1000 height=40 style="display:block"></canvas><pre id=o>cargando</pre><script type=module>
-import{env,pipeline}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';env.allowLocalModels=false;const o=document.getElementById('o');
-try{const T=(await(await fetch('faltan.json?'+Date.now())).json()).t,ex=await pipeline('feature-extraction','Xenova/multilingual-e5-small',{dtype:'fp32',device:'wasm'}),B=new Int8Array(T.length*384);
-for(let i=0;i<T.length;i++){const e=(await ex('passage: '+T[i],{pooling:'mean',normalize:true})).data,m=Math.max(...e.map(Math.abs));for(let j=0;j<384;j++)B[i*384+j]=Math.round(e[j]/m*127);o.textContent=i+'/'+T.length;await new Promise(r=>setTimeout(r))}
-const U=new Uint8Array(B.buffer);let a=1,b=0;for(const x of U){a=(a+x)%65521;b=(b+a)%65521}
-const g=document.getElementById('c').getContext('2d'),im=g.createImageData(1000,40);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;for(let i=0;i<U.length*2;i++){const n=i&1?U[i>>1]&15:U[i>>1]>>4;im.data[(i/3|0)*4+i%3]=n*16+8}g.putImageData(im,0,0);o.textContent='FIN bytes '+U.length+' adler '+((b*65536+a)>>>0)}catch(e){o.textContent='ERR '+e}
-</script>

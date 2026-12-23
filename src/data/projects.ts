@@ -11,11 +11,12 @@ const PROYECTO = (ruta: string) => `${PORTAFOLIO}/tree/main/${ruta}`;
 export const PROJECTS: readonly Project[] = [
   {
     title: 'Asistente de regulación bancaria (RAG)',
-    desc: 'Sistema RAG que responde consultas sobre la Ley de Instituciones de Crédito citando el artículo correspondiente e indica cuando la ley no contiene la respuesta. Ejecución 100% local. Recall@20 de 91% en una evaluación de 22 preguntas.',
-    metric: 'Recall@20 91%',
+    desc: 'Sistema RAG que responde consultas sobre la Ley de Instituciones de Crédito y muestra el artículo que respalda cada respuesta. Encuentra el artículo correcto entre los cinco primeros en 62 de 82 preguntas. Demo dentro del navegador, sin servidor.',
+    metric: 'Recall@5 76% · 82 preguntas',
     stack: ['Python', 'RAG', 'ChromaDB', 'Gemma 3'],
     repo: PROYECTO('01-ia-engineering/rag-regulacion-bancaria'),
     demo: `${import.meta.env.BASE_URL}asistente/`,
+    slides: SLIDES('rag-regulacion-bancaria'),
   },
   {
     title: 'Home Credit · GCI World 2026',
