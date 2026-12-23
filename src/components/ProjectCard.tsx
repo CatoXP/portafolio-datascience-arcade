@@ -6,7 +6,7 @@ interface Props {
 }
 
 export function ProjectCard({ project, index }: Props) {
-  const href = project.demo ?? project.repo;
+  const href = project.demo ?? project.slides ?? project.repo;
   const body = (
     <>
       <span className="card__index u-label">
@@ -23,7 +23,7 @@ export function ProjectCard({ project, index }: Props) {
         ))}
       </span>
       <span className="card__cta u-label">
-        {project.demo ? 'Probar demo ↗' : project.repo ? 'Ver repositorio ↗' : 'Repo pendiente'}
+        {project.demo ? 'Probar demo ↗' : project.slides ? 'Ver presentación ↗' : project.repo ? 'Ver repositorio ↗' : 'Repo pendiente'}
       </span>
     </>
   );
@@ -36,7 +36,7 @@ export function ProjectCard({ project, index }: Props) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${project.title} — abrir ${project.demo ? 'demo' : 'repositorio'} en una pestaña nueva`}
+          aria-label={`${project.title} — abrir ${project.demo ? 'demo' : project.slides ? 'presentación' : 'repositorio'} en una pestaña nueva`}
         >
           {body}
         </a>

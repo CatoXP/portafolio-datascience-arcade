@@ -15,6 +15,8 @@ export interface Project {
   repo: string | null;
   /** Demo en linea. Si existe, la tarjeta lleva ahi y no al repo. */
   demo?: string;
+  /** Presentación en línea. Se usa cuando no hay demo. */
+  slides?: string;
 }
 
 export interface Skill {

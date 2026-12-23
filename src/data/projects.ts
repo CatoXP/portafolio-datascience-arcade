@@ -5,6 +5,7 @@ import type { Project } from './types';
    Un `repo` en null se pinta sin enlace y con la etiqueta "repo pendiente",
    en vez de fingir un link roto. */
 const PORTAFOLIO = 'https://github.com/CatoXP/portfolio-data-science';
+const SLIDES = (nombre: string) => `${import.meta.env.BASE_URL}presentaciones/${nombre}/`;
 const PROYECTO = (ruta: string) => `${PORTAFOLIO}/tree/main/${ruta}`;
 
 export const PROJECTS: readonly Project[] = [
@@ -18,37 +19,42 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     title: 'Home Credit · GCI World 2026',
-    desc: 'Competencia de machine learning de la Universidad de Tokio (Matsuo-Iwasawa Lab): predecir el impago de 61,500 clientes. Recuperé el plazo y la tasa de interés ocultos despejando la fórmula de anualidades, identifiqué solicitudes de la misma persona y armé un ensamble de cuatro modelos validado sin fuga de datos.',
+    desc: 'Ensamble de cuatro modelos para ordenar a solicitantes por riesgo de impago, en la competencia del Matsuo-Iwasawa Lab (UTokyo). Recuperé el plazo y la tasa ocultos de cada crédito con la fórmula de anualidades e identifiqué solicitudes de la misma persona.',
     metric: 'AUC 0.774 · leaderboard',
     stack: ['Python', 'LightGBM', 'XGBoost', 'CatBoost'],
     repo: PROYECTO('02-machine-learning/home-credit-default-risk-gci-utokyo'),
+    slides: SLIDES('home-credit'),
   },
   {
     title: 'Credit scoring',
-    desc: 'Modelo end-to-end de riesgo de incumplimiento sobre el dataset "Give Me Some Credit": limpieza, feature engineering y explicabilidad con SHAP para identificar los factores de riesgo dominantes.',
-    metric: 'AUC-ROC 0.861',
-    stack: ['Python', 'Pandas', 'scikit-learn', 'SHAP'],
+    desc: 'Riesgo de incumplimiento a dos años sobre 150,000 clientes. LightGBM con validación cruzada, probabilidades calibradas, umbral elegido con validación y explicación por cliente con SHAP.',
+    metric: 'AUC 0.870',
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP'],
     repo: PROYECTO('02-machine-learning/credit-scoring-predicting'),
+    slides: SLIDES('credit-scoring'),
   },
   {
     title: 'Traductor de subtítulos en vivo',
-    desc: 'Aplicación de escritorio que reconoce subtítulos en inglés mediante OCR, los traduce al español sin conexión y los muestra superpuestos al video en tiempo real.',
-    metric: '~230 ms por línea',
+    desc: 'Aplicación de escritorio que lee subtítulos en inglés de la pantalla, los traduce sin conexión y los muestra en español sobre el video. La lectura quedó 11 veces más rápida tras medir cada etapa.',
+    metric: '226 ms por línea',
     stack: ['Python', 'OCR', 'Argos Translate', 'Tkinter'],
     repo: PROYECTO('01-ia-engineering/traductor-subtitulos-live'),
+    slides: SLIDES('traductor'),
   },
   {
     title: 'Detección de bovinos',
-    desc: 'Detección de ganado en imágenes y video con YOLOv8 y transfer learning. Dataset propio de 391 imágenes: recolección, limpieza y etiquetado manual. Incluye un prototipo de alerta de fiebre evaluado con datos simulados.',
-    metric: 'mAP50 0.85',
-    stack: ['Python', 'OpenCV', 'YOLOv8'],
+    desc: 'Detector de ganado en imágenes y video con un dataset propio de 391 imágenes. Una auditoría encontró 22 imágenes sin etiquetar; se corrigieron y el modelo se evaluó en 40 imágenes de prueba.',
+    metric: 'mAP50 0.91',
+    stack: ['Python', 'YOLOv8', 'OpenCV', 'React'],
     repo: 'https://github.com/CatoXP/deteccion-bovinos-cnn',
+    slides: SLIDES('bovinos'),
   },
   {
     title: 'Torre del Caribe',
-    desc: 'Proyecto en equipo de la UNRC, como responsable técnico: una campaña de turismo hecha con datos para el sur de Quintana Roo. Radar de ocupación, pronóstico a 12 meses y optimización del presupuesto con 8.1 millones de registros de 15 fuentes oficiales.',
-    metric: '8.1M registros',
+    desc: 'Proyecto en equipo de la UNRC, como responsable técnico: campaña turística guiada por datos para el sur de Quintana Roo. Radar de afluencia, pronóstico a 12 meses, optimización del presupuesto y simulación Monte Carlo.',
+    metric: '86% de acierto',
     stack: ['Python', 'Spark', 'Pronóstico', 'Optimización'],
     repo: 'https://github.com/CatoXP/torre-del-caribe-unrc-2026',
+    slides: SLIDES('torre-del-caribe'),
   },
 ];
